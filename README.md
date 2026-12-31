@@ -1,0 +1,28 @@
+# ESP32-S3 Environmental Monitor
+
+Temperature and humidity monitor I'm building in C on an ESP32-S3 using ESP-IDF.
+It reads an SHT41 sensor over I2C and will show readings on an OLED with alerts.
+
+Status: in progress
+
+## What's done
+- [x] SHT41 driver written from the datasheet (I2C read, CRC check, conversions)
+- [x] Tested the CRC and conversion math on my laptop before having the board
+- [x] I2C bus set up so the sensor and OLED can share it
+
+## What's next
+- [ ] OLED display
+- [ ] Humidity alerts with an LED and buzzer
+- [ ] Split into FreeRTOS tasks
+
+## Hardware
+- ESP32-S3-DevKitC-1
+- SHT41 sensor
+- 0.96" SSD1306 OLED
+
+## Wiring
+SDA to GPIO 8, SCL to GPIO 9, VIN to 3V3, GND to GND.
+
+## Building
+Built with ESP-IDF v5.5.7. Open in VS Code with the ESP-IDF extension, or run
+`idf.py build flash monitor`.
