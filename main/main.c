@@ -3,6 +3,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "sht41.h"
+#include "driver/i2c_master.h"
 
 #define SDA_PIN 8
 #define SCL_PIN 9
@@ -11,7 +12,18 @@ static const char *TAG = "env_monitor";
 
 void app_main(void)
 {
-    ESP_ERROR_CHECK(sht41_init(SDA_PIN, SCL_PIN));
+    i2c_master_bus_config_t bus_cfg = {
+        .i2c_port = -1,
+        .sda_io_num = SDA_PIN,
+        .scl_io_num = SCL_PIN,
+        .clk_source = I2C_CLK_SRC_DEFAULT,
+        .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = true,
+    };
+    i2c_master_bus_handle_t bus;
+    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_cfg, &bus));
+    
+    ESP_ERROR_CHECK(sht41_init(bus));
     ESP_LOGI(TAG, "SHT41 ready");
 
     while (1) {

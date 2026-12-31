@@ -1,5 +1,4 @@
 #include "sht41.h"
-#include "driver/i2c_master.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -14,12 +13,12 @@ uint8_t sht41_crc(const uint8_t *data, int len) {
     for(int i = 0; i < len; i++){
         crc ^= data[i];
         for(int bit = 0; bit < 8; bit++){
-                if(crc & 0x80){
-                    crc <<= 1;
-                    crc ^= 0x31;
-                }else{
-                    crc <<= 1;
-                }
+            if(crc & 0x80){
+                crc <<= 1;
+                crc ^= 0x31;
+            }else{
+                crc <<= 1;
+            }
         }
     }
     return crc;
@@ -41,18 +40,7 @@ float sht41_humidity(uint16_t raw) {
     return rh;
 }
 
-esp_err_t sht41_init(int sda_pin, int scl_pin) {
-    i2c_master_bus_config_t bus_cfg = {
-        .i2c_port = -1,                      // pick any free I2C port
-        .sda_io_num = sda_pin,
-        .scl_io_num = scl_pin,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags.enable_internal_pullup = true,
-    };
-    i2c_master_bus_handle_t bus;
-    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_cfg, &bus));
-
+esp_err_t sht41_init(i2c_master_bus_handle_t bus) {
     i2c_device_config_t dev_cfg = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
         .device_address = SHT41_ADDR,
