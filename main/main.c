@@ -5,6 +5,7 @@
 #include "sht41.h"
 #include "driver/i2c_master.h"
 #include "oled.h"
+#include "alerts.h"
 
 #define SDA_PIN 8
 #define SCL_PIN 9
@@ -29,6 +30,9 @@ void app_main(void){
     ESP_ERROR_CHECK(oled_init(bus));
     ESP_LOGI(TAG, "OLED ready");
 
+    ESP_ERROR_CHECK(alerts_init());
+    ESP_LOGI(TAG, "Alerts ready");
+
     while (1) {
         float temp, rh;
         esp_err_t err = sht41_read(&temp, &rh);
@@ -46,8 +50,13 @@ void app_main(void){
             oled_draw_string(0, 16, line);
 
             oled_update();
+
+            uint8_t flags = alerts_check(temp, rh);
+            ESP_LOGI(TAG, "Alert flags: 0x%02X", flags);
+            alerts_apply(flags);
         } else {
             ESP_LOGE(TAG, "Read failed: %s", esp_err_to_name(err));
+            alerts_apply(ALERT_SENSOR_FAIL);
         }
 
         vTaskDelay(pdMS_TO_TICKS(2000));
