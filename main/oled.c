@@ -3,6 +3,7 @@
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_vendor.h"
+#include "font.h"
 
 #define OLED_ADDR 0x3C
 
@@ -55,4 +56,33 @@ void oled_set_pixel(int x, int y, bool on) {
 
 esp_err_t oled_update(void) {
     return esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH, OLED_HEIGHT, framebuffer);
+}
+
+void oled_draw_char(int x, int y, char c) {
+    size_t i = 0;
+    while(i < FONT_COUNT){
+        if(font[i].c == c){
+            break;
+        }
+        i++;
+    }
+    if(i == FONT_COUNT){
+        return;
+    }
+   
+    for(int j = 0; j < FONT_WIDTH; j++){
+        for(int k = 0; k < FONT_HEIGHT; k++){
+            if((font[i].cols[j] >> k) & 1){
+                oled_set_pixel(x +j, y + k, true);
+            }
+        }
+    }
+}
+
+void oled_draw_string(int x, int y, const char *str) {
+    while(*str != '\0'){
+        oled_draw_char(x, y, *str);
+        x += FONT_WIDTH + 1;
+        str++;
+    }
 }
