@@ -10,19 +10,24 @@ Status: in progress
 - [x] Tested the CRC and conversion math on my laptop before having the board
 - [x] I2C bus set up so the sensor and OLED can share it
 - [x] SSD1306 OLED driver with a framebuffer and my own font and text drawing
+- [x] Humidity and temperature alerts with an LED and buzzer, tracked with bit flags
 
 ## What's next
 - [ ] Test everything on the board
-- [ ] Humidity alerts with an LED and buzzer
 - [ ] Split into FreeRTOS tasks
 
 ## Hardware
 - ESP32-S3-DevKitC-1
 - SHT41 sensor
 - 0.96" SSD1306 OLED
+- LED with 220 Ω resistor
+- Active buzzer with NPN transistor and 1 kΩ resistor
 
 ## Wiring
 SDA to GPIO 8, SCL to GPIO 9, VIN to 3V3, GND to GND.
+
+LED on GPIO 4, buzzer on GPIO 5 (through the transistor).
+
 ![Wiring diagram](docs/wiring.png)
 
 ## Building
