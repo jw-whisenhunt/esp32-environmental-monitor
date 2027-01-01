@@ -9,9 +9,10 @@ Status: in progress
 - [x] SHT41 driver written from the datasheet (I2C read, CRC check, conversions)
 - [x] Tested the CRC and conversion math on my laptop before having the board
 - [x] I2C bus set up so the sensor and OLED can share it
+- [x] SSD1306 OLED driver with a framebuffer and my own font and text drawing
 
 ## What's next
-- [ ] OLED display
+- [ ] Test everything on the board
 - [ ] Humidity alerts with an LED and buzzer
 - [ ] Split into FreeRTOS tasks
 
@@ -22,6 +23,7 @@ Status: in progress
 
 ## Wiring
 SDA to GPIO 8, SCL to GPIO 9, VIN to 3V3, GND to GND.
+![Wiring diagram](docs/wiring.png)
 
 ## Building
 Built with ESP-IDF v5.5.7. Open in VS Code with the ESP-IDF extension, or run
