@@ -1,9 +1,9 @@
 # ESP32-S3 Environmental Monitor
 
 Temperature and humidity monitor I'm building in C on an ESP32-S3 using ESP-IDF.
-It reads an SHT41 sensor over I2C and will show readings on an OLED with alerts.
+It reads an SHT41 sensor over I2C, shows readings on an OLED, and triggers alerts.
 
-Status: in progress
+Status: code complete, hardware testing next
 
 ## What's done
 - [x] SHT41 driver written from the datasheet (I2C read, CRC check, conversions)
@@ -11,10 +11,11 @@ Status: in progress
 - [x] I2C bus set up so the sensor and OLED can share it
 - [x] SSD1306 OLED driver with a framebuffer and my own font and text drawing
 - [x] Humidity and temperature alerts with an LED and buzzer, tracked with bit flags
+- [x] Split into FreeRTOS sensor and display tasks that pass readings through a queue
+- [x] Tested the OLED text drawing and alert logic on my laptop (printed framebuffer in terminal)
 
 ## What's next
 - [ ] Test everything on the board
-- [ ] Split into FreeRTOS tasks
 
 ## Hardware
 - ESP32-S3-DevKitC-1
